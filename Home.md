@@ -1,8 +1,8 @@
 Welcome to the mediapool_exif wiki!
 
-Die Readme.md ist etwas ausgeufert. Daher liegen alle Dokumentationen, die dort hinterlegt waren nun hier im Wiki
+Die `README.md` ist etwas ausgeufert. Daher liegen alle Informationen, die dort waren nun hier im Wiki.
 
-
-- [[Daten-auslesen]]
-- [[Nachträgliches-Einlesen-via-Console]]
-- [[Exkurs:-JSON‐Spielerei-in-der-Datenbank]]
+## Die Themen
+- [Daten auslesen](Daten-auslesen)
+- [Nachträgliches-Einlesen-via-Console](Nachträgliches-Einlesen-via-Console)
+- [JSON‐Spielerei in der Datenbank](Exkurs:-JSON‐Spielerei-in-der-Datenbank)
