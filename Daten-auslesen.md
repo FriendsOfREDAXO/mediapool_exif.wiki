@@ -1,7 +1,4 @@
-# Daten auslesen
-
-
-## Daten aus der Exif-Spalte auslesen
+# Daten aus der Exif-Spalte auslesen
 
 Daten, die in der Spalte ```rex_media.exif``` gespeichert sind, können über folgden Code ausgelesen werden:
 
@@ -36,7 +33,7 @@ Lässt man den Paramter bei ```$exif->get()``` weg, so bekommt man das ganze Arr
 Im "Medium bearbeiten" Fenster ist unterhalb des Vorschau-Bildes eine aufklappbare Box angebracht, wo alle EXIF-Daten zum Nachlesen stehen. (Natürlich nur, sofern es für das Bild Daten gibt, sonst wird die Box ausgeblendet.) Dort kann man in der *linken Spalte* die möglichen Parameterwerte für ```$exif->get()``` nachschlagen.
 
 
-### ohne Exceptions
+## ohne Exceptions
 Der Vollstädigkeit halber sei gesagt, dass man die Funktion ```$exif->get()``` auch so einstellen kann, dass sie keine *Exceptions* wirft. Das ist für den Fall gedacht, dass jemand im Template oder Modul-Ausgabe nicht so gerne mit try/catch-Blöcken arbeitet.
 
 ```php
@@ -58,11 +55,11 @@ Das hier ist nicht das Standard-Vorgehen, da es u.U. schwierig werden kann, wenn
 Am Besten aber, man bleibt einfach bei Exceptions. Es ist und bleibt das Eindeutigste.
 
 
-### Formatierung
+## Formatierung
 
 Da die Daten nicht immer in einem nutzbaren Format eingetragen sind, gibt es neben ```EXIF::get``` für die Rohdaten auch ```EXIF::format()```, wo man noch eine Aufbereitung dazwischen schalten kann.
 
-#### Exkurs: Was passiert da genau?
+### Exkurs: Was passiert da genau?
 
 Eigentlich ist es nur ein Interface, wo die Methode ```format()``` implementiert werden muss. Das "Interface" (eigentlich eine abstrakte Klasse) kann in ```FriendsOfRedaxo\addon\MediapoolExif\Format\FormatInterface``` eingesehen werden.
 
@@ -80,7 +77,7 @@ try {
 }
 ```
 
-#### In Modulen und Templates
+### In Modulen und Templates
 
 Der Aufruf von ```FormatInterface::get()``` ist zur einfacheren Nutzung in die Funktion ```Exif::format()``` gekapselt. Somit kann man das oben genutzte Beispiel zum Formatieren der Geo-Daten in Templates und Modulausgaben einfacher bzw. kürzer Formulieren: ```$exif->format('Geo');```
 
@@ -107,7 +104,7 @@ array (size=2)
   'long' => string '7.122339' (length=8)
 ```
 
-#### Format-Parameter
+### Format-Parameter
 
 Als Beispiel, wie der ```format```-Parameter genutzt werden kann, habe ich mal beispielhaft einen Formatter für die Kamera-Daten geschrieben. Intern macht der Formatter gebrauch von weiteren Formattern, so dass man diese Teilerhebung der Daten auch direkt im Template oder ineiner Modulausgabe verwenden kann.
 
