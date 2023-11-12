@@ -1,10 +1,10 @@
-## Formatierung
+# Formatierung
 
 Da die Daten nicht immer in einem nutzbaren Format eingetragen sind, gibt es neben ```EXIF::get``` für die Rohdaten auch ```EXIF::format()```, wo man noch eine Aufbereitung dazwischen schalten kann. Diese Aufbereitung kann einen `String` oder ein `Array` liefern. z.B. bei den Geo-Koordinaten ist ein Array mit `lat` und `long` ganz hilfreich.
 
 **Hinweis:** Bis Version 3 ist das Feature eher experimentell. Daher funktionierten auch nur die vordefinierten Formatter. Mit Version 3 gibt man keinen Typ sondern die Formatter-Klasse an, so dass man auch eigene Aufbereitungen injizieren kann.
 
-### Exkurs: Was passiert da genau?
+## Exkurs: Was passiert da genau?
 
 Der Formatier ist eigentlich nur die Implementierung der abstrakten Klasse ```FriendsOfRedaxo\addon\MediapoolExif\Format\FormatInterface```.  Es muss nur die Methode ```format()``` implementiert werden, die die Formatierung vornimmt.
 
@@ -26,7 +26,7 @@ try {
 }
 ```
 
-### In Modulen und Templates
+## In Modulen und Templates
 
 Der Aufruf von ```FormatInterface::get()``` ist zur einfacheren Nutzung in die Funktion ```Exif::format()``` gekapselt. Somit kann man das oben genutzte Beispiel zum Formatieren der Geo-Daten in Templates und Modulausgaben einfacher bzw. kürzer formulieren:
 
@@ -61,7 +61,7 @@ array (size=2)
   'long' => string '7.122339' (length=8)
 ```
 
-### Format-Parameter
+## Format-Parameter
 
 Beispielsweise in den Kameradaten werden einige Nummern als Fließkommazahl abgebildet, die man aber eher in Bruch-Ansicht kennt. Als Bespiel lässt sich hier die Auslösezeit (Shutterspeed) nennen. Gespeichert wird der Wert ```0.016666666666667```, man kennt aber eher ```1/60s```.
 
