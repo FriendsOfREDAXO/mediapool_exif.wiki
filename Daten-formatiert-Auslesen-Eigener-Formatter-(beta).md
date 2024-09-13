@@ -1,7 +1,13 @@
 # Eigener Formatter
-Ab Version 3 kann man eigene Formatter implementieren. Das kommt daher, weil man ab dann die Klasse angeibt, die verwendet werden soll.
+Ab Version 3 kann man eigene Formatter implementieren. Das kommt daher, weil man ab dann die Klasse angibt, die verwendet werden soll.
 
-Wichtig ist nur, dass sie von der Klasse  ```FriendsOfRedaxo\addon\MediapoolExif\Format\FormatInterface``` ableitet und somit verpflichtend die Methode ```format``` implementiert.
+Wichtig ist nur, dass die Klasse einer der Formatter-Interfaces implementiert.
+
+Das sind die folgenden:
+- ```FriendsOfRedaxo\addon\MediapoolExif\Format\FormatInterface``` 
+
+> [!NOTE]
+> In Version 3.0 und 3.1 musste man von ```FriendsOfRedaxo\addon\MediapoolExif\Format\FormatInterface``` ableiteten und konnte in der Methode ```format``` auf ```$this->data``` zugreifen.
 
 Beispiel: ```DateTime``` (in der Beispieldatei mit `2019:03:01 13:03:02` befüllt)
 
@@ -11,29 +17,21 @@ Formatter:
 //Datei redaxo/src/addons/project/lib/Exif/MyFormatter.php
 namespace Project\Exif;
 
-use FriendsOfRedaxo\addon\MediapoolExif\Enum\Format;
-use FriendsOfRedaxo\addon\MediapoolExif\Format\FormatInterface;
+use FriendsOfRedaxo\MediapoolExif\Formatter\Interface\StandardFormatterInterface;
 
-class MyFormatter extends FormatInterface
+class MyFormatter implements StandardFormatterInterface
 {
-   public function format(): string
-   {
-      $value = $this->data['DateTime'];//2019:03:01 13:03:02
-      switch ($this->format) {
-         case Format::RAW:
-            //Rohdaten-Formatierung
-            $result = $this->data['DateTime'];//2019:03:01 13:03:02
-            break;
-         case Format::READABLE:
-            //Ausgabe/Aufbereitung
-            $result = date('d.m.Y H:i:s', strtotime($this->data['DateTime'])); //01.03.2019 13:03:02
-            break;
-      }
 
-      // Hier könnten noch weitere Aufbereitungen passieren.
+	public function format(array $exif): string
+	{
+		$value = $exif['DateTime']; //2019:03:01 13:03:02
+		if (!$value) {
+			return '';
+		}
 
-      return $result;
-   }
+		//Ausgabe/Aufbereitung
+		return date('d.m.Y H:i:s', strtotime($value)); //01.03.2019 13:03:02
+	}
 }
 ```
 
@@ -50,21 +48,12 @@ $exif = Exif::get($media);
 ?>
 
 <pre>
-Rohdaten:
-<?php var_dump($exif->format(MyFormatter::class, Format::RAW));?>
-
-Readable:
-<?php var_dump($exif->format(MyFormatter::class, Format::READABLE));?>
+<?php var_dump($exif->format(MyFormatter::class));?>
 </pre>
 ```
 
 Ausgabe:
 
 ```
-Rohdaten:
-string(19) "2019:03:01 13:03:02"
-
-Readable:
 string(19) "01.03.2019 13:03:02"
 ```
-
