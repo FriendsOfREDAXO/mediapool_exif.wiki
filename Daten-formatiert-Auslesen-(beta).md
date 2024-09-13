@@ -6,12 +6,22 @@ Da die Daten nicht immer in einem nutzbaren Format eingetragen sind, gibt es neb
 
 ## Exkurs: Was passiert da genau?
 
-Der Formatier ist eigentlich nur die Implementierung der abstrakten Klasse ```FriendsOfRedaxo\addon\MediapoolExif\Format\FormatInterface```.  Es muss nur die Methode ```format()``` implementiert werden, die die Formatierung vornimmt.
+Der Formatter implementiert eigentlich nur eines der ```FormatterInterface```s. 
+
+Diese liegen alle in ```FriendsOfRedaxo\MediapoolExif\Formatter\Interface``` und sind die folgenden:
+- ```ArrayFormatterInterface``` für eine Array-Rückgabe (z.B. bei Geo)
+- ```StandardFormatterInterface``` für eine String-Rückgabe. Am Namen erkennt man schon: Das sollte der Standard sein.
+- ```FormatterInterface``` für eine generische Rückgabe (```mixed```). Das wird nur Parameter-Typisierungen verwendet. 
+
+Es muss nur die Methode ```format()``` implementiert werden, die die Formatierung vornimmt.
+
+> [!NOTE]
+> In Version 3.0 musste man von der abstrakten Klasse ```FriendsOfRedaxo\addon\MediapoolExif\Format\FormatInterface``` ableiten. Dort hatte man in der Methode ```format``` zugriff auf ```$this->data```. Mit der neuen Variante kann man den Namen des Daten-Arrays selber bestimmen.
 
 Beim Upload eines Bildes werden z.B. die Geo-Daten direkt ausgelesen und gespeichert. An der Stelle kommt der (vordefinierte) Geo-Formatter zum Einsatz.
 
 ```php
-use FriendsOfRedaxo\addon\MediapoolExif\Format\FormatInterface;
+use FriendsOfRedaxo\MediapoolExif\Format\FormatInterface;
 
 $media = rex_media::get($filename);
 $exif = Exif::get($media);
@@ -31,9 +41,9 @@ try {
 Der Aufruf von ```FormatInterface::get()``` ist zur einfacheren Nutzung in die Funktion ```Exif::format()``` gekapselt. Somit kann man das oben genutzte Beispiel zum Formatieren der Geo-Daten in Templates und Modulausgaben einfacher bzw. kürzer formulieren:
 
 ```php
-use FriendsOfRedaxo\addon\MediapoolExif\Exception\InvalidFormatExcption;
-use FriendsOfRedaxo\addon\MediapoolExif\Exif;
-use FriendsOfRedaxo\addon\MediapoolExif\Format\Geo;
+use FriendsOfRedaxo\MediapoolExif\Exception\InvalidFormatExcption;
+use FriendsOfRedaxo\MediapoolExif\Exif;
+use FriendsOfRedaxo\MediapoolExif\Formatter\Geo;
 
 $media = rex_media::get($filename);
 $exif = Exif::get($media);
@@ -70,22 +80,15 @@ Darum gibt es den Format-Parmater, mit dem man festlegen kann, ob man Rohdaten o
 Hier ein Beispiel zur Demonstration:
 
 ```php
-use FriendsOfRedaxo\addon\MediapoolExif\Enum\Format;
-use FriendsOfRedaxo\addon\MediapoolExif\Format\Camera;
+use FriendsOfRedaxo\MediapoolExif\Enum\Format;
+use FriendsOfRedaxo\MediapoolExif\Formatter\Camera;
 
 $media = rex_media::get($filename);
 $exif = Exif::get($media);
 
 try {
-	print 'Camera raw<br />';
-//	var_dump($exif->format('Camera', Format::RAW)); //v2: Typ-Name wird übergeben
-        var_dump($exif->format(Camera::class, Format::RAW));
-
-
-	print 'Camera readable<br />';
 //	var_dump($exif->format('Camera', Format::READABLE)); //v2: Typ-Name wird übergeben
 	var_dump($exif->format(Camera::class, Format::READABLE));
-
 } catch (InvalidFormatExcption $e) {
 	echo $e->getFormat().' unbekannt.';
 } catch (Exception $e) {
@@ -96,17 +99,6 @@ try {
 Ausgabe:
 
 ```
-Camera raw
-rex:///template/1:34:
-array (size=6)
-  'make' => string 'Canon' (length=5)
-  'model' => string 'Canon EOS 80D' (length=13)
-  'iso' => int 100
-  'aperture' => string '5.6' (length=3)
-  'exposure' => float 0.016666666666667
-  'length' => float 49
-
-Camera readable
 rex:///template/1:36:
 array (size=6)
   'make' => string 'Canon' (length=5)
