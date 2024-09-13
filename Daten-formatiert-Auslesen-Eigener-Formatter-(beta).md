@@ -7,7 +7,7 @@ Das sind die folgenden:
 - ```FriendsOfRedaxo\addon\MediapoolExif\Format\FormatInterface``` 
 
 > [!NOTE]
-> In Version 3.0 und 3.1 musste man von ```FriendsOfRedaxo\addon\MediapoolExif\Format\FormatInterface``` ableiteten und konnte in der Methode ```format``` auf ```$this->data``` zugreifen.
+> In Version 3.0 musste man von ```FriendsOfRedaxo\addon\MediapoolExif\Format\FormatInterface``` ableiteten und konnte in der Methode ```format``` auf ```$this->data``` zugreifen.
 
 Beispiel: ```DateTime``` (in der Beispieldatei mit `2019:03:01 13:03:02` befüllt)
 
